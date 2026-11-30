@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>หน้าแรก | เที่ยวบ้านเรา</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #FFF0F5;
+            color: #55434c;
+        }
+        .page-heading {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .page-heading h1, .section-title {
+            color: #754B5C;
+            font-weight: 700;
+        }
+        .search-panel, .place-card, .map-panel {
+            background: #fff;
+            border: 1px solid #F2D2DF;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(117, 75, 92, .07);
+        }
+        .search-panel {
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            color: #754B5C;
+            font-weight: 600;
+        }
+        .form-select, .form-control {
+            border-color: #E8C5D3;
+            min-height: 44px;
+        }
+        .form-select:focus, .form-control:focus {
+            border-color: #D98EAA;
+            box-shadow: 0 0 0 .2rem rgba(217, 142, 170, .18);
+        }
+        .province-lock {
+            background: #FCE4EC !important;
+            color: #754B5C;
+            font-weight: 600;
+        }
+        .btn-search {
+            background: #D98EAA;
+            border-color: #D98EAA;
+            color: #fff;
+            font-weight: 600;
+        }
+        .btn-search:hover {
+            background: #754B5C;
+            border-color: #754B5C;
+            color: #fff;
+        }
+        .btn-reset {
+            border-color: #D98EAA;
+            color: #AD5578;
+        }
+        .btn-reset:hover {
+            background: #FCE4EC;
+            color: #754B5C;
+        }
+        .place-card {
+            height: 100%;
+            overflow: hidden;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .place-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(117, 75, 92, .12);
+        }
+        .place-card .card-body {
+            padding: 1.1rem;
+        }
+        .place-card h3 {
+            color: #754B5C;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .place-tag {
+            display: inline-block;
+            background: #FCE4EC;
+            color: #92536D;
+            border-radius: 30px;
+            padding: .2rem .65rem;
+            font-size: .82rem;
+            margin: 0 .2rem .4rem 0;
+        }
+        .map-panel {
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+        .map-frame {
+            width: 100%;
+            height: 390px;
+            border: 0;
+            border-radius: 12px;
+        }
+        .result-count {
+            color: #92536D;
+            font-weight: 600;
+        }
+        .empty-result {
+            background: #fff;
+            border: 1px dashed #D98EAA;
+            border-radius: 12px;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        @media (max-width: 576px) {
+            .map-frame { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+        <ul>
+            <li><a href="index.html" aria-current="page">หน้าแรก</a></li>
+            <li><a href="places.html">ที่เที่ยว</a></li>
+            <li><a href="food.html">อาหาร</a></li>
+            <li><a href="plan.html">วางแผนเที่ยว</a></li>
+            <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container py-3">
+    <div class="page-heading">
+        <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+        <p>ค้นพบสถานที่ท่องเที่ยวที่น่าสนใจในจังหวัดประจวบคีรีขันธ์</p>
+    </div>
+
+    <section class="search-panel mb-4">
+        <h2 class="section-title h4">ยินดีต้อนรับสู่เว็บไซต์เที่ยวบ้านเรา</h2>
+        <p class="mb-0">เลือกสถานที่ที่สนใจ ค้นหาตามอำเภอและตำบล พร้อมดูตำแหน่งบนแผนที่ได้จากหน้าแรก</p>
+    </section>
+
+    <section class="search-panel mb-4">
+        <h2 class="section-title h4">แกลลอรี่ภาพท่องเที่ยว</h2>
+        <p>ชมภาพบรรยากาศสถานที่ท่องเที่ยวในจังหวัดประจวบคีรีขันธ์</p>
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <img src="https://www.milo.co.th/sites/default/files/inline-images/%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%A1%E0%B8%B0%E0%B8%99%E0%B8%B2%E0%B8%A7_1560x1040.jpg" alt="อ่าวมะนาว" class="w-100 rounded" style="height:190px;object-fit:cover;">
+                <p class="mt-2 mb-0 text-center">อ่าวมะนาว</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <img src="https://f.ptcdn.info/387/040/000/o323bgmgjLvF92qL9i4-o.jpg" alt="เขาล้อมหมวก" class="w-100 rounded" style="height:190px;object-fit:cover;">
+                <p class="mt-2 mb-0 text-center">เขาล้อมหมวก</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <img src="https://cms.dmpcdn.com/travel/2020/12/15/9b6ce380-3e81-11eb-9b6d-3fdf37c2e48e_original.jpg" alt="สะพานสราญวิถี" class="w-100 rounded" style="height:190px;object-fit:cover;">
+                <p class="mt-2 mb-0 text-center">สะพานสราญวิถี</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-heading">
+        <h2 class="section-title h3">ค้นหาสถานที่ท่องเที่ยว</h2>
+        <p>เลือกอำเภอและตำบล เพื่อค้นหาสถานที่น่าสนใจในจังหวัดประจวบคีรีขันธ์</p>
+    </div>
+
+    <!-- แบบฟอร์มค้นหา -->
+    <section class="search-panel" aria-label="ค้นหาสถานที่ท่องเที่ยว">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-lg-3">
+                <label for="province" class="form-label">จังหวัด</label>
+                <input type="text" id="province" class="form-control province-lock"
+                       value="ประจวบคีรีขันธ์" readonly>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <label for="district" class="form-label">อำเภอ</label>
+                <select id="district" class="form-select">
+                    <option value="">ทุกอำเภอ</option>
+                    <option value="หัวหิน">หัวหิน</option>
+                    <option value="ปราณบุรี">ปราณบุรี</option>
+                    <option value="สามร้อยยอด">สามร้อยยอด</option>
+                    <option value="กุยบุรี">กุยบุรี</option>
+                    <option value="เมืองประจวบคีรีขันธ์">เมืองประจวบคีรีขันธ์</option>
+                    <option value="ทับสะแก">ทับสะแก</option>
+                    <option value="บางสะพาน">บางสะพาน</option>
+                    <option value="บางสะพานน้อย">บางสะพานน้อย</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <label for="subdistrict" class="form-label">ตำบล</label>
+                <select id="subdistrict" class="form-select" disabled>
+                    <option value="">เลือกอำเภอก่อน</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <label for="keyword" class="form-label">ชื่อสถานที่ (ถ้ามี)</label>
+                <input type="search" id="keyword" class="form-control"
+                       placeholder="เช่น อ่าวมะนาว">
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-search px-4" id="searchBtn">ค้นหาสถานที่</button>
+                <button type="button" class="btn btn-reset px-4" id="resetBtn">ล้างตัวกรอง</button>
+            </div>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+            หมายเหตุ: จังหวัดถูกกำหนดไว้เป็นจังหวัดประจวบคีรีขันธ์ และสามารถเลือกตำบลได้หลังจากเลือกอำเภอ
+        </p>
+    </section>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="section-title h4 mb-0">สถานที่ท่องเที่ยวแนะนำ</h2>
+        <span id="resultCount" class="result-count" aria-live="polite"></span>
+    </div>
+
+    <section id="placeResults" class="row g-3">
+        <!-- แสดงผลด้วย JavaScript -->
+    </section>
+
+    <section class="map-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 class="section-title h4 mb-0">แผนที่สถานที่ท่องเที่ยว</h2>
+            <a id="openMap" href="https://www.google.com/maps/search/?api=1&query=ประจวบคีรีขันธ์"
+               target="_blank" rel="noopener" class="small">เปิดใน Google Maps</a>
+        </div>
+        <p id="mapDescription" class="text-muted small">
+            แสดงแผนที่จังหวัดประจวบคีรีขันธ์ เลือกสถานที่จากผลการค้นหาเพื่อดูตำแหน่งบนแผนที่
+        </p>
+        <iframe id="mapFrame"
+                class="map-frame"
+                src="https://www.google.com/maps?q=ประจวบคีรีขันธ์&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="แผนที่จังหวัดประจวบคีรีขันธ์"></iframe>
+    </section>
+</main>
+
+<footer>
+    <p>นางสาว นันทวัน วรรณวงษ์ 67219100015 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+</footer>
+
+<script>
+/* รายชื่อตำบลแยกตามอำเภอ */
+const subdistricts = {
+    "หัวหิน": ["หัวหิน", "หนองแก", "หินเหล็กไฟ", "หนองพลับ", "ทับใต้", "ห้วยสัตว์ใหญ่", "บึงนคร"],
+    "ปราณบุรี": ["ปราณบุรี", "เขาน้อย", "ปากน้ำปราณ", "หนองตาแต้ม", "วังก์พง", "เขาจ้าว"],
+    "สามร้อยยอด": ["สามร้อยยอด", "ศิลาลอย", "ไร่เก่า", "ศาลาลัย", "ไร่ใหม่"],
+    "กุยบุรี": ["กุยบุรี", "กุยเหนือ", "เขาแดง", "ดอนยายหนู", "สามกระทาย", "หาดขาม"],
+    "เมืองประจวบคีรีขันธ์": ["ประจวบคีรีขันธ์", "เกาะหลัก", "คลองวาฬ", "ห้วยทราย", "อ่าวน้อย", "บ่อนอก"],
+    "ทับสะแก": ["ทับสะแก", "อ่างทอง", "นาหูกวาง", "เขาล้าน", "ห้วยยาง", "แสงอรุณ"],
+    "บางสะพาน": ["กำเนิดนพคุณ", "พงศ์ประศาสน์", "ร่อนทอง", "ชัยเกษม", "ทองมงคล", "แม่รำพึง"],
+    "บางสะพานน้อย": ["ปากแพรก", "บางสะพาน", "ทรายทอง", "ช้างแรก", "ไชยราช"]
+};
+
+/* ข้อมูลสถานที่ตัวอย่างในทั้ง 8 อำเภอ */
+const places = [
+    {
+        name: "ชายหาดหัวหิน", district: "หัวหิน", subdistrict: "หัวหิน",
+        image: "https://thailandawaits.com/wp-content/uploads/2025/03/Hua-Hin-Beaches-1024x633.jpg",
+        description: "ชายหาดยอดนิยม บรรยากาศคึกคัก เหมาะสำหรับเดินเล่น พักผ่อน และชมวิวทะเล",
+        map: "ชายหาดหัวหิน ประจวบคีรีขันธ์"
+    },
+    {
+        name: "เขาตะเกียบ", district: "หัวหิน", subdistrict: "หนองแก",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Takiab_2018.jpg",
+        description: "จุดชมวิวริมทะเลที่มองเห็นชายหาดหัวหินและทิวทัศน์โดยรอบ",
+        map: "เขาตะเกียบ หัวหิน"
+    },
+    {
+        name: "น้ำตกป่าละอู", district: "หัวหิน", subdistrict: "ห้วยสัตว์ใหญ่",
+        image: "https://backpackersthailand.com/wp-content/uploads/2023/02/Namtok-Pa-La-u-waterfall-1024x576.jpg",
+        description: "แหล่งท่องเที่ยวธรรมชาติท่ามกลางผืนป่า เหมาะสำหรับผู้ที่ชื่นชอบธรรมชาติ ควรตรวจสอบสภาพอากาศและประกาศของอุทยานก่อนเดินทาง",
+        map: "น้ำตกป่าละอู หัวหิน"
+    },
+    {
+        name: "วนอุทยานปราณบุรี", district: "ปราณบุรี", subdistrict: "ปากน้ำปราณ",
+        image: "https://www.thainationalparks.com/img/poi/2019/11/06/394531/pran-buri-forest-park-tree-roots-w-900.jpg",
+        description: "พื้นที่ป่าชายเลนและเส้นทางศึกษาธรรมชาติ มีสะพานไม้ให้เดินชมระบบนิเวศ",
+        map: "วนอุทยานปราณบุรี"
+    },
+    {
+        name: "หาดเขากะโหลก", district: "ปราณบุรี", subdistrict: "ปากน้ำปราณ",
+        image: "https://ak-d.tripcdn.com/images/1mk182215h8e8621u28A0.jpg",
+        description: "ชายหาดและภูเขาหินรูปร่างโดดเด่น เป็นจุดพักผ่อนและชมทิวทัศน์ทะเล",
+        map: "หาดเขากะโหลก ปราณบุรี"
+    },
+    {
+        name: "ถ้ำพระยานคร", district: "สามร้อยยอด", subdistrict: "สามร้อยยอด",
+        image: "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/0b/11/95/3f.jpg",
+        description: "ถ้ำธรรมชาติที่มีพลับพลาคูหาคฤหาสน์เป็นจุดเด่น ควรเตรียมตัวให้พร้อมและปฏิบัติตามคำแนะนำของเจ้าหน้าที่",
+        map: "ถ้ำพระยานคร สามร้อยยอด"
+    },
+    {
+        name: "จุดชมวิวเขาแดง", district: "สามร้อยยอด", subdistrict: "สามร้อยยอด",
+        image: "https://files.thailandtourismdirectory.go.th/assets/upload/2017/11/29/20171129fa6fb192c680921be37e5f4ccb7a242e095430.jpg",
+        description: "จุดชมทิวทัศน์ภูเขา พื้นที่ชุ่มน้ำ และทะเลในบริเวณอุทยานแห่งชาติเขาสามร้อยยอด",
+        map: "จุดชมวิวเขาแดง สามร้อยยอด"
+    },
+    {
+        name: "อุทยานแห่งชาติกุยบุรี", district: "กุยบุรี", subdistrict: "หาดขาม",
+        image: "https://wwfint.awsassets.panda.org/img/original/kuiburi_national_park.jpg",
+        description: "พื้นที่อนุรักษ์ธรรมชาติและสัตว์ป่า มีกิจกรรมชมธรรมชาติตามรูปแบบที่อุทยานกำหนด",
+        map: "อุทยานแห่งชาติกุยบุรี"
+    },
+    {
+        name: "คลองเขาแดง", district: "กุยบุรี", subdistrict: "เขาแดง",
+        image: "https://static.thairath.co.th/media/dFQROr7oWzulq5Fa6rBRZXe9802krljnlJqB3pX3Uv68GoDJVsNheSdXji7lSyhsCCB.jpg",
+        description: "เส้นทางชมธรรมชาติริมคลองและภูเขาหินปูน สามารถศึกษาบรรยากาศพื้นที่ชุ่มน้ำได้",
+        map: "คลองเขาแดง กุยบุรี"
+    },
+    {
+        name: "อ่าวมะนาว", district: "เมืองประจวบคีรีขันธ์", subdistrict: "เกาะหลัก",
+        image: "https://cdn2.mushroomtravel.com/files/MUSH/Uploads/Attraction/202008/Ao%20Manao%20bay%2C%20Military%20base%20at%20Prachuap%20Khiri%20Khan%20-%20Getty%20Images%20%285%29.jpg",
+        description: "ชายหาดโค้งสวย น้ำทะเลและภูเขาเป็นฉากหลัง เหมาะสำหรับพักผ่อนและชมวิว",
+        map: "อ่าวมะนาว ประจวบคีรีขันธ์"
+    },
+    {
+        name: "เขาล้อมหมวก", district: "เมืองประจวบคีรีขันธ์", subdistrict: "เกาะหลัก",
+        image: "https://f.ptcdn.info/387/040/000/o323bgmgjLvF92qL9i4-o.jpg",
+        description: "จุดชมวิวที่มองเห็นอ่าวและแนวชายฝั่งของเมืองประจวบฯ การขึ้นพื้นที่ต้องตรวจสอบวันและเงื่อนไขการอนุญาตก่อน",
+        map: "เขาล้อมหมวก ประจวบคีรีขันธ์"
+    },
+    {
+        name: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ", district: "เมืองประจวบคีรีขันธ์", subdistrict: "คลองวาฬ",
+        image: "images/pic2.png",
+        description: "แหล่งเรียนรู้ด้านวิทยาศาสตร์ ดาราศาสตร์ และธรรมชาติ เหมาะสำหรับการเที่ยวเชิงความรู้",
+        map: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ"
+    },
+    {
+        name: "อุทยานแห่งชาติน้ำตกห้วยยาง", district: "ทับสะแก", subdistrict: "ห้วยยาง",
+        image: "https://images.unsplash.com/photo-1608720824388-e0aa341c986b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=1600",
+        description: "แหล่งท่องเที่ยวธรรมชาติที่มีน้ำตกและพื้นที่ป่า ควรตรวจสอบสภาพน้ำและประกาศก่อนเข้าพื้นที่",
+        map: "อุทยานแห่งชาติน้ำตกห้วยยาง"
+    },
+    {
+        name: "หาดบ้านกรูด", district: "บางสะพาน", subdistrict: "ทองมงคล",
+        image: "https://sayhithailand.com/img/travel/1740751956Sayhithailand01.jpg",
+        description: "ชายหาดบรรยากาศสงบ มีแนวชายฝั่งยาวและวิวทะเล เหมาะสำหรับพักผ่อน",
+        map: "หาดบ้านกรูด บางสะพาน"
+    },
+    {
+        name: "พระมหาธาตุเจดีย์ภักดีประกาศ", district: "บางสะพาน", subdistrict: "ทองมงคล",
+        image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/f7/c1/e8/9-50-5-5-9-9.jpg?h=1200&s=1&w=1200",
+        description: "เจดีย์สีขาวขนาดใหญ่บนพื้นที่สูงใกล้ชายทะเล มีสถาปัตยกรรมโดดเด่นและเป็นจุดชมวิว",
+        map: "พระมหาธาตุเจดีย์ภักดีประกาศ"
+    },
+    {
+        name: "อ่าวบ่อทองหลาง", district: "บางสะพาน", subdistrict: "แม่รำพึง",
+        image: "https://images.thaiholidayguide.com/images/attractions/ao-bo-thonglang-g488a28cb.webp",
+        description: "อ่าวขนาดเล็กที่มีแนวโค้งของชายหาด เหมาะสำหรับแวะชมทะเลและพักผ่อน",
+        map: "อ่าวบ่อทองหลาง บางสะพาน"
+    },
+    {
+        name: "เกาะทะลุ", district: "บางสะพานน้อย", subdistrict: "ทรายทอง",
+        image: "https://www.petitfute.com/medias/photo/750_500/4f/0d/341641-bang-saphan-koh-talu.jpg",
+        description: "เกาะที่มีทิวทัศน์ทะเลและธรรมชาติใต้น้ำ เป็นแหล่งท่องเที่ยวทางทะเล ควรเดินทางกับผู้ให้บริการที่ได้รับอนุญาตและทำตามคำแนะนำด้านความปลอดภัย",
+        map: "เกาะทะลุ บางสะพานน้อย"
+    },
+    {
+        name: "ผาฝั่งแดง", district: "บางสะพานน้อย", subdistrict: "ทรายทอง",
+        image: "https://ak-d.tripcdn.com/images/1mi662224uw0ar7lfBBC7_R_600_400_R5_Q90.jpg?proc=source%2Ftrip",
+        description: "จุดชมวิวชายฝั่งที่มีลักษณะหน้าผาและทิวทัศน์ทะเล เป็นอีกจุดที่น่าสนใจของอำเภอบางสะพานน้อย",
+        map: "ผาฝั่งแดง บางสะพานน้อย"
+    }
+];
+
+const districtSelect = document.getElementById("district");
+const subdistrictSelect = document.getElementById("subdistrict");
+const keywordInput = document.getElementById("keyword");
+const results = document.getElementById("placeResults");
+const count = document.getElementById("resultCount");
+const mapFrame = document.getElementById("mapFrame");
+const mapDescription = document.getElementById("mapDescription");
+const openMap = document.getElementById("openMap");
+
+districtSelect.addEventListener("change", function () {
+    const selectedDistrict = this.value;
+    subdistrictSelect.innerHTML = '<option value="">ทุกตำบล</option>';
+
+    if (!selectedDistrict) {
+        subdistrictSelect.disabled = true;
+        subdistrictSelect.innerHTML = '<option value="">เลือกอำเภอก่อน</option>';
+        return;
+    }
+
+    subdistricts[selectedDistrict].forEach(function (subdistrict) {
+        const option = document.createElement("option");
+        option.value = subdistrict;
+        option.textContent = subdistrict;
+        subdistrictSelect.appendChild(option);
+    });
+    subdistrictSelect.disabled = false;
+});
+
+function showMap(placeName) {
+    const query = placeName || "จังหวัดประจวบคีรีขันธ์";
+    const encoded = encodeURIComponent(query + " ประจวบคีรีขันธ์");
+    mapFrame.src = "https://www.google.com/maps?q=" + encoded + "&output=embed";
+    mapDescription.textContent = placeName
+        ? "แผนที่ตำแหน่งโดยประมาณของ " + placeName + " เลือกเปิดแผนที่เพื่อดูเส้นทางเพิ่มเติม"
+        : "แสดงแผนที่จังหวัดประจวบคีรีขันธ์ เลือกสถานที่จากผลการค้นหาเพื่อดูตำแหน่งบนแผนที่";
+    openMap.href = "https://www.google.com/maps/search/?api=1&query=" + encoded;
+}
+
+function renderPlaces() {
+    const district = districtSelect.value;
+    const subdistrict = subdistrictSelect.value;
+    const keyword = keywordInput.value.trim().toLowerCase();
+
+    const filtered = places.filter(function (place) {
+        const matchDistrict = !district || place.district === district;
+        const matchSubdistrict = !subdistrict || place.subdistrict === subdistrict;
+        const matchKeyword = !keyword ||
+            place.name.toLowerCase().includes(keyword) ||
+            place.description.toLowerCase().includes(keyword);
+        return matchDistrict && matchSubdistrict && matchKeyword;
+    });
+
+    count.textContent = "พบ " + filtered.length + " สถานที่";
+    results.innerHTML = "";
+
+    if (filtered.length === 0) {
+        results.innerHTML = `
+            <div class="col-12">
+                <div class="empty-result">
+                    <h3 class="h5">ไม่พบสถานที่ตามตัวกรองที่เลือก</h3>
+                    <p class="mb-0">ลองเปลี่ยนอำเภอ ตำบล หรือคำค้นหาอีกครั้ง</p>
+                </div>
+            </div>`;
+        showMap(district ? district : "");
+        return;
+    }
+
+    filtered.forEach(function (place) {
+        const column = document.createElement("div");
+        column.className = "col-12 col-md-6 col-lg-4";
+        column.innerHTML = `
+            <article class="card place-card">
+                <img src="${place.image}" loading="lazy" class="card-img-top"
+                     alt="${place.name}" style="height:210px; object-fit:cover;"
+                     onerror="this.onerror=null; this.src='images/pic2.png';">
+                <div class="card-body d-flex flex-column">
+                    <div>
+                        <span class="place-tag">อำเภอ${place.district}</span>
+                        <span class="place-tag">ตำบล${place.subdistrict}</span>
+                    </div>
+                    <h3 class="mt-2">${place.name}</h3>
+                    <p class="mb-3">${place.description}</p>
+                    <button type="button" class="btn btn-search mt-auto show-on-map"
+                            data-map="${place.map}">ดูตำแหน่งบนแผนที่</button>
+                </div>
+            </article>`;
+        results.appendChild(column);
+    });
+
+    results.querySelectorAll(".show-on-map").forEach(function (button) {
+        button.addEventListener("click", function () {
+            showMap(this.dataset.map);
+            document.querySelector(".map-panel").scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    showMap(filtered.length === 1 ? filtered[0].map : (district || ""));
+}
+
+document.getElementById("searchBtn").addEventListener("click", renderPlaces);
+keywordInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") renderPlaces();
+});
+document.getElementById("resetBtn").addEventListener("click", function () {
+    districtSelect.value = "";
+    subdistrictSelect.innerHTML = '<option value="">เลือกอำเภอก่อน</option>';
+    subdistrictSelect.disabled = true;
+    keywordInput.value = "";
+    renderPlaces();
+});
+
+renderPlaces();
+</script>
+</body>
+</html>
